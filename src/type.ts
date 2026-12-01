@@ -36,7 +36,8 @@ export interface position{
 export interface seed{
     name:seedName,
     cost:number,
-    life: seedLifeState
+    life: seedLifeState,
+    time:number
 }
 //wow a seed!
 
@@ -47,7 +48,6 @@ export interface crop{
     growthTime:number,
     water: watered,
     value:number,
-    harvested:boolean
 }
 //a crop structure. Seed might not be needed here, but
 //added just in case.
@@ -70,7 +70,7 @@ export interface plot{
     id:number,
     position:position,
     crop:crop|null,
-    dirt:dirtType|null
+    dirt:dirt|null
 }
 //a plot to grow said seed on
 
