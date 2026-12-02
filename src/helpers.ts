@@ -1,4 +1,4 @@
-import type { dirt, plot } from "./type";
+import type { dirt, plot, position } from "./type";
 
 //creates a plot for farming
 export function createPlot(id:number, x:number,y:number,dirt?:dirt):plot{
@@ -21,7 +21,7 @@ export function autoClearPlots(farm:plot[]){
 }
 
 //clears a specific plot
-export function clearPlot(farm:plot[],id:number):plot[]{
+export function clearPlotforHarvest(farm:plot[],id:number):plot[]{
     const newFarm: plot[] = []
     for(const tile of farm){
         if(id===tile.id)
@@ -60,4 +60,11 @@ export function canPlaceDirt(farm:plot[],x:number,y:number):boolean{
 export function canHarvest(farm:plot[],x:number,y:number):boolean{
     const tempPlot = getPlot(farm,x,y)
     return(tempPlot?.crop?.growth==="adult")
+}
+
+export function convertIdToPos(farm:plot[],id:number):position|null{
+    const tempPlot = farm.find(plot=>plot.id===id)
+    if(tempPlot)
+        return tempPlot.position
+    return null
 }
