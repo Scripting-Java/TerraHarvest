@@ -4,7 +4,7 @@ export type tool = 'hoe'|'shovel'|'wateringCan'|'harvester'
 //tools to do said jobs
 
 export type cropName = 'potato'|'radish'
-export type seedName = 'spuds'|'radishSeeds'
+export type seedName = 'spud'|'radishSeed'
 export type growth = 'seed'|'sprout'|'adult'|'withered'
 //crop and seed names to add to later. might make this an array
 
@@ -91,6 +91,7 @@ export interface player{
     inv:inventory
 }
 //this is you by the way
+//target is the tile you clock on
 
 export interface game{
     plots: plot[],
