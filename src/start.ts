@@ -17,59 +17,33 @@ export function generateStartingFarm(): plot[] {
 
 const tempPlot: plot = {
     id: 0,
-    position: {
-        x: 1,
-        y: 0
-    },
-    crop: {
-        name: "potato",
-        seed: {
-            name: "spud",
-            cost: 10,
-            life: "withered",
-            time: 10
-        },
-        growth: "seed",
-        growthTime: 0,
-        water: "normal",
-        value: 0
-    },
+    
+    position: {x: 1,y: 0},
+    
+    crop: {name: "potato",
+        seed: {name: "spud",cost: 10,life: "withered",time: 10},
+        growth: "seed",growthTime: 0,water: "normal",value: 0},
+    
     dirt: {
-        health: "normal",
-        state: "natural",
-        wetness: "normal",
-        cost: 10,
-        uses: 0,
-        totLifespan: 10
+        health: "normal",state: "natural",wetness: "normal",
+        cost: 10,uses: 0,totLifespan: 10
     }
 }
 
 const tempPlot2: plot = {
     id: 1,
-    position: {
-        x: 1,
-        y: 1
-    },
+
+    position: {x: 1,y: 1},
+
     crop: {
         name: "radish",
-        seed: {
-            name: "radishSeed",
-            cost: 15,
-            life: "withered",
-            time: 8
-        },
-        growth: "seed",
-        growthTime: 10,
-        water: "normal",
-        value: 10
+        seed: {name: "radishSeed",cost: 15,life: "withered",time: 8},
+        growth: "seed",growthTime: 10,water: "normal",value: 10
     },
+    
     dirt: {
-        health: "overused",
-        state: "tilled",
-        wetness: "wet",
-        cost: 15,
-        uses: 3,
-        totLifespan: 10
+        health: "overused",state: "tilled",wetness: "wet",
+        cost: 15,uses: 3,totLifespan: 10
     }
 }
 
