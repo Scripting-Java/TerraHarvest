@@ -5,7 +5,7 @@ import { start } from './start'
 
 function App() {
   const [game, setGame] = useState(start)
-
+  
   return (
     <div>
       <h1>TerraHarvest</h1>

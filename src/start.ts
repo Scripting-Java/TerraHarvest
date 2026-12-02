@@ -2,7 +2,7 @@ import type { game, plot } from "./type";
 
 export function generateStartingFarm(): plot[] {
     const plots: plot[] = []
-    let id = 0
+    let id = 2
 
     for (let y = -2; y <= 2; y++) {
         for (let x = -2; x <= 2; x++) {
