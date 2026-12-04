@@ -6,7 +6,7 @@ interface player {
     move: (pos: position) => void
 }
 function Player({ pos, move }: player) {
-    const player = useRef<position>({ x: 250, y: 250 })
+    const player = useRef<position>(pos)
     //keep position updated so you don't lag
     useEffect(() => { player.current = pos }, [pos])
 
@@ -14,18 +14,37 @@ function Player({ pos, move }: player) {
         const input = new Set<string>()
         //keypress
         function handleInput(event: KeyboardEvent) {
-            input.add(event.key)
+            input.add(event.key.toLowerCase())
         }
         //keyunpress
         function handleStopInput(event: KeyboardEvent) {
-            input.delete(event.key)
+            input.delete(event.key.toLowerCase())
         }
         //move
         let frame = requestAnimationFrame(game)
         window.addEventListener("keydown",handleInput)
         window.addEventListener("keyup",handleStopInput)
-        function game() {
-            const moveAmt = 3
+        
+        let prevFrameTime = 0
+        function game(time:number) {
+            let frameTime = 0
+            if(prevFrameTime!=0)
+                frameTime=Math.min((time-prevFrameTime)/1000,0.05) 
+            prevFrameTime=time
+            const moveAmt = 120*frameTime
+
+            if(input.has('shift')){
+            if (input.has('w'))
+                player.current.y -= moveAmt*1.5
+            if (input.has('a'))
+                player.current.x -= moveAmt*1.5
+            if (input.has('s'))
+                player.current.y += moveAmt*1.5
+            if (input.has('d'))
+                player.current.x += moveAmt*1.5
+            move({ ...player.current })
+        }
+        else{ 
             if (input.has('w'))
                 player.current.y -= moveAmt
             if (input.has('a'))
@@ -35,6 +54,7 @@ function Player({ pos, move }: player) {
             if (input.has('d'))
                 player.current.x += moveAmt
             move({ ...player.current })
+        }
             frame = requestAnimationFrame(game)
         }
 
@@ -44,7 +64,6 @@ function Player({ pos, move }: player) {
             window.removeEventListener("keyup",handleStopInput)
         }
     },[move])
-
     return (
         <div className="player" style={{left:pos.x,top:pos.y}}></div>
     )

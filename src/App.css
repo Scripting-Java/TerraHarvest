@@ -6,6 +6,7 @@
   justify-content: center;
   margin:40px auto;
   color:white;
+  position: relative;
 }
 
 .plot{
