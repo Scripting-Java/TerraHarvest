@@ -3,44 +3,43 @@ import { useState } from 'react'
 import './App.css'
 import { start } from './start'
 import Player from './Player/player'
+import type { plot } from './type'
 
 function App() {
   const [game, setGame] = useState(start)
-  const [playerPos,setPlayerPos] = useState({x:550,y:170})
+  const [playerPos, setPlayerPos] = useState({ x: 550, y: 170 })
+  const [selectedPlot, setSelectedPlot] = useState<plot | null>(null)
+
   return (
     <div>
       <h1>TerraHarvest</h1>
       <p>Cash:{game.player.cash}</p>
       <p>Plots:{game.plots.length}</p>
       <p>Position:({game.player.position.x},{game.player.position.y})</p>
-      <div>
-        <h2>Plot stuff</h2>
-        <p>ID: {game.plots[0].id}</p>
-        <p>Position: ({game.plots[0].position.x},{game.plots[0].position.x})</p>
-        <details>
-          <summary>Crop Info</summary>
-          <p>Crop:{game.plots[0].crop?.name}</p>
-          <p>Growth:{game.plots[0].crop?.growth}</p>
-          <p>Growth Time:{game.plots[0].crop?.growthTime}</p>
-          <p>Final Value:{game.plots[0].crop?.value}</p>
-          <p>Water:{game.plots[0].crop?.water}</p>
-          <details>
-            <summary>Seed Details</summary>
-            <p>Seed Cost:{game.plots[0].crop?.seed.cost}</p>
-            <p>Seed Life:{game.plots[0].crop?.seed.life}</p>
-            <p>Seed Name:{game.plots[0].crop?.seed.name}</p>
-            <p>Seed Time:{game.plots[0].crop?.seed.time}</p>
-          </details>
-        </details>
+      <details>
+        <summary>Plot Info</summary>
+        {selectedPlot ? (
+          <div>
+            <p>Id: {selectedPlot.id}</p>
+            <p>Position:({selectedPlot.position.x},{selectedPlot.position.y})</p>
+            {selectedPlot.crop ? (
+              <p>Crop: {selectedPlot.crop.name}</p>
+            ) : (<p>No Crop!</p>)}
+            {selectedPlot.dirt ? (
+              <p>Dirt: {selectedPlot.dirt.health}</p>
+            ):(<p>No Dirt</p>)}
+          </div>
+        ) : (<p>No plot selected</p>)}
+      </details>
+
+      <div className='farm'>
+        {game.plots.map(plot => (
+          <div onClick={() => setSelectedPlot(plot)} key={plot.id} className={`plot ${selectedPlot === plot ? 'selected' : ''}`} style={{ gridColumn: plot.position.x + 3, gridRow: plot.position.y + 3 }}>
+            {plot.position.x === 0 && plot.position.y === 0 ? "Spawn" : "Crop"}
+          </div>
+        ))}
+        <Player pos={playerPos} move={setPlayerPos}></Player>
       </div>
-    <div className='farm'>
-      {game.plots.map(plot=>(
-        <div key={plot.id} className='plot' style={{gridColumn:plot.position.x+3,gridRow:plot.position.y+3}}>
-          {plot.position.x===0&&plot.position.y===0 ? "Spawn": "Crop"}
-        </div>
-      ))}
-      <Player pos={playerPos} move={setPlayerPos}></Player>
-    </div>
     </div>
   )
 }
