@@ -5,15 +5,10 @@ interface plotInfo {
 }
 function PlotInfo({ plot }: plotInfo) {
     if (!plot) {
-        return (
-            <div className="plotInfo">
-                <h2>Plot Info:</h2>
-                <p>Select a plot first!</p>
-            </div>
-        )
+        return (null)
     }
     return (
-        <div className="plotInfo">
+        <div className="plotInfo" style={{left:`${plot.position.x*100+250}px`,top:`${plot.position.y*74+300}px`}}>
             <summary>Plot Info</summary>
             <div>
                 <p>Id: {plot.id}</p>

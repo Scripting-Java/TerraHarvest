@@ -25,7 +25,7 @@ function App() {
 
       <div className='farm'>
         {game.plots.map(plot => (
-          <Plot plot={plot} selected={selectedPlot===plot} select={()=>setSelectedPlot(plot)}></Plot>
+          <Plot plot={plot} selected={selectedPlot===plot} select={()=>selectedPlot === null ? setSelectedPlot(plot) : setSelectedPlot(null)}></Plot>
         ))}
         <Player pos={playerPos} move={setPlayerPos}></Player>
       </div>
