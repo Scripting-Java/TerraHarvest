@@ -8,18 +8,3 @@
   color:white;
   position: relative;
 }
-
-.plot{
-  width:70px;
-  height: 70px;
-  background-color: #bba68e;
-  border:2px solid #4d321a;
-  border-radius: 6px;
-  display:flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.plot.selected{
-  outline:3px solid red;
-}

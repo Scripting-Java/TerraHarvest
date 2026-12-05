@@ -4,6 +4,7 @@ import './App.css'
 import { start } from './start'
 import Player from './Player/player'
 import type { plot } from './type'
+import Plot from './Plot/Plot'
 
 function App() {
   const [game, setGame] = useState(start)
@@ -34,9 +35,7 @@ function App() {
 
       <div className='farm'>
         {game.plots.map(plot => (
-          <div onClick={() => setSelectedPlot(plot)} key={plot.id} className={`plot ${selectedPlot === plot ? 'selected' : ''}`} style={{ gridColumn: plot.position.x + 3, gridRow: plot.position.y + 3 }}>
-            {plot.position.x === 0 && plot.position.y === 0 ? "Spawn" : "Crop"}
-          </div>
+          <Plot key={plot.id} plot={plot} selected={selectedPlot===plot} select={()=>setSelectedPlot(plot)}></Plot>
         ))}
         <Player pos={playerPos} move={setPlayerPos}></Player>
       </div>
