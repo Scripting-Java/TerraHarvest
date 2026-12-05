@@ -1,0 +1,22 @@
+.plotInfo{
+    position: fixed;
+    top:100px;
+    left:20px;
+    width:225px;
+    padding:15px;
+    background: #887865;
+    color:white;
+    border: 3px solid #4d321a;
+    border-radius: 10px;
+}
+
+.plotInfo h2{
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.plotInfo h3{
+    text-align: center;
+    margin-bottom: 8px;
+    color:white;
+}
