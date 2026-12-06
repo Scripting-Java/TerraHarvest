@@ -32,9 +32,12 @@ function App() {
 
   function handleInvItems(item:invItem){
     //basically if you click the same thing twice it deselects
-    if(item?.type===pickedItem?.type&&item?.index===pickedItem?.index)
+    if(item===null)
       setPickedItem(null)
-    setPickedItem(item)
+    else if(item?.type===pickedItem?.type&&item?.index===pickedItem?.index)
+      setPickedItem(null)
+    else 
+      setPickedItem(item)
   }
 
 
@@ -54,9 +57,9 @@ function App() {
         ))}
         <Player pos={playerPos} move={setPlayerPos}></Player>
       </div>
-      <Job job={job} setJob={setJob}></Job>
+      <Job job={job} setJob={handleJob}></Job>
       <PlotInfo plot={selectedPlot}></PlotInfo>
-      <InvBar inv={game.player.inv} picked={pickedItem} setPicked={setPickedItem}></InvBar>
+      <InvBar inv={game.player.inv} picked={pickedItem} setPicked={handleInvItems}></InvBar>
     </div>
   )
 }
