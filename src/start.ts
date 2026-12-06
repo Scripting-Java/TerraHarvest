@@ -1,4 +1,4 @@
-import type { game, plot, seed, seedName } from "./type";
+import type { crop, cropName, dirtType, game, plot, seed, seedName } from "./type";
 
 export function generateStartingFarm(): plot[] {
     const plots: plot[] = []
@@ -64,18 +64,42 @@ const testItems = [
 const testSeedNames:seedName[] = testItems.filter(item=>item.type==="seed").map(item=>item.name as seedName)
 const testSeeds:seed[] = []
 for(const seed of testSeedNames){
-    const cost = Math.round(Math.random()*5*100)/100
     const life = "fresh"
     const time = Math.round(Math.random()*120*100)/100
     const tempSeed:seed = {
         name: seed,
-        cost: cost,
+        cost: 0,
         life: life,
         time: time
     }
     testSeeds.push(tempSeed)
 }
 
+const testCropNames:cropName[] = testItems.filter(item=>item.type==="crop").map(item=>item.name as cropName)
+const testCrops:crop[] = []
+for(const crop of testCropNames){ 
+    const tempSeed:seed = {
+        name: "spud",
+        cost: 0,
+        life: "fresh",
+        time: 1
+    }
+    const tempCrop:crop = {
+        name: crop,
+        seed: tempSeed,
+        growth: "seed",
+        growthTime: 0,
+        water: "normal",
+        value: 0
+    }
+    testCrops.push(tempCrop)
+}
+
+const testDirtNames:dirtType[] =testItems.filter(item=>item.type==="dirt").map(item=>item.name as dirtType)
+const testDirt:dirtType[] = []
+for(const dirt of testDirtNames){
+    testDirt.push(dirt)
+}
 
 export function start(): game {
     return {
@@ -86,8 +110,8 @@ export function start(): game {
             cash: 100,
             inv: {
                 seeds: [...testSeeds],
-                crops: [],
-                dirt: []
+                crops: [...testCrops],
+                dirt: [...testDirt]
             }
         }
     }

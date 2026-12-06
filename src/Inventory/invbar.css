@@ -1,11 +1,11 @@
 .invBar{
-    margin-top: 16px;
+    margin-top: 12px;
 }
 
 .slots{
     display: flex;
     gap:8px;
-    overflow-x:auto;
+    overflow-x:scroll;
 }
 
 .slot{
@@ -20,4 +20,26 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+
+.number{
+    font-size: 14px;
+    position: absolute;
+    left:10px;
+    top:5px;
+    color:white;
+}
+
+.name{
+    text-align: center; 
+    font-size: 20px;
+    color:white;
+}
+
+.type{
+    position: absolute;
+    bottom:0;
+    text-align: center;
+    color: white;
+    font-size: 18px;   
 }

@@ -8,7 +8,7 @@ function getSeedNames(name:seedName){
     if(name==="spud")
         return "Spud"
     if(name==="radishSeed")
-        return "Radish Seed"
+        return "Radish"
 }
 function getDirtNames(name:dirtType){
     if(name==="normal")
@@ -62,9 +62,10 @@ function InvBar({inv}:invbar){
             <div className="slots">
                 {items.map((item,i)=>(
                     <div className="slot">
-                        <p>{i+1}</p>
-                        <p>{nameAssigner(item.name)}</p>
-                        <p>{item.type}</p>
+                        <p className="number">{i+1}</p>
+                        <p className="name">{nameAssigner(item.name)}</p>
+                        <p className="type">{item.type}</p>
+                        <p></p>
                     </div>
                 ))}
             </div>
