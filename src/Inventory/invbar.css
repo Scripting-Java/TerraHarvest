@@ -1,17 +1,22 @@
 .invBar{
     margin-top: 12px;
+    margin:20px auto;
 }
 
 .slots{
     display: flex;
     gap:8px;
+    margin: 0 auto;
+    padding:6px;
     overflow-x:scroll;
+    max-width: 1000px;
 }
 
 .slot{
-    height:100px;
-    width:100px;
+    flex: 0 0 110px;
+    height: 125px;
     padding:10px;
+    background-color: #7a6969;
     border:2px solid #ffc4c4;
     border-radius: 15px;
     position: relative;
@@ -20,14 +25,25 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+    gap:3px;
 }
 
 .number{
     font-size: 14px;
     position: absolute;
-    left:10px;
-    top:5px;
+    left:5px;
+    top:3px;
     color:white;
+}
+
+.type{
+    position: absolute;
+    right:5px;
+    top:3px;
+    font-size: 14px;
+    text-align: center;
+    justify-content: center;
+    color: white;   
 }
 
 .name{
@@ -36,10 +52,19 @@
     color:white;
 }
 
-.type{
-    position: absolute;
-    bottom:0;
-    text-align: center;
-    color: white;
-    font-size: 18px;   
+
+
+.extra{
+   color:white; 
+   font-size: 15px;
+}
+
+.invTitle{
+    font-size: 40px;
+    padding:15px;
+    background-color: #7a6969;
+    width: fit-content;
+    margin: 0 auto;
+    border-radius: 15px;
+    color:white
 }
