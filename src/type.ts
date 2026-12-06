@@ -1,4 +1,4 @@
-export type job = 'till'|'plant'|'water'|'harvest'
+export type job = 'till'|'plant'|'water'|'harvest'|'place'|'clear'|'wait'
 //as a farmer you need to all these things
 export type tool = 'hoe'|'shovel'|'wateringCan'|'harvester'
 //tools to do said jobs
