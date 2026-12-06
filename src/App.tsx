@@ -8,6 +8,7 @@ import type { job } from './type'
 import Job, { canDoJob } from './Jobs/job'
 import PlotInfo from './Plot/plotInfo'
 import InvBar from './Inventory/invBar'
+import { createDirt } from './create'
 
 function App() {
   const [game, setGame] = useState(start)
@@ -54,7 +55,30 @@ function App() {
 
   //changes teh specific plot w/ same id
   function handlePlot(plot:plot){
+    if(pickedItem?.type==="dirt"&&!plot.dirt){
+      plot={...plot,dirt:createDirt(game.player.inv.dirt[pickedItem.index])}
+      handleItemRemoval()
+    }
     setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===plot.id ? plot:p)}))
+  }
+
+  //basically this removes the picked item
+  //so if u use an item in your inventory
+  //u cant use it anymore
+  function handleItemRemoval(){
+    if(!pickedItem)
+      return
+    setGame(prev=>{
+      const inv={...prev.player.inv}
+      if(pickedItem.type==="seed")
+        inv.seeds = inv.seeds.filter((seed,i)=>i!==pickedItem.index)
+      if(pickedItem.type==="dirt")
+        inv.dirt = inv.dirt.filter((dirt,i)=>i!==pickedItem.index)
+      if(pickedItem.type==="crop")
+        inv.crops = inv.crops.filter((crop,i)=>i!==pickedItem.index)
+      return{...prev,player:{...prev.player,inv:{...inv}}} 
+    })
+    setPickedItem(null)     
   }
 
   return (
@@ -65,10 +89,9 @@ function App() {
       <p>Position:({game.player.position.x},{game.player.position.y})</p>
       <p>Job: {job}</p>
 
-
       <div className='farm'>
         {game.plots.map(plot => (
-          <Plot plot={plot} selected={selectedPlot === plot} select={() => selectedPlot === plot ? setSelectedPlot(null) : setSelectedPlot(plot)}></Plot>
+          <Plot plot={plot} selected={selectedPlot === plot} select={() => {handlePlot(plot), setSelectedPlot(plot)}}></Plot>
         ))}
         <Player pos={playerPos} move={setPlayerPos}></Player>
       </div>
