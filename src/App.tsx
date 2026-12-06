@@ -15,70 +15,75 @@ function App() {
   const [playerPos, setPlayerPos] = useState({ x: 550, y: 170 })
   const [selectedPlot, setSelectedPlot] = useState<plot | null>(null)
   const [job, setJob] = useState<job>('till')
-  const [pickedItem,setPickedItem] = useState<invItem>(null)
+  const [pickedItem, setPickedItem] = useState<invItem>(null)
 
-  //this needs work  btw
   function handleJob(jobToDo: job) {
-    if (jobToDo === job) {
-      if (!selectedPlot)
-        return
-      if (!canDoJob(selectedPlot, jobToDo))
-        return
-      return (
-        console.log("Doing ", jobToDo)
-      )
+    if (jobToDo !== job) {
+      setJob(jobToDo)
+      return
     }
-    setJob(jobToDo)
+    if (!pickedItem)
+      return
+    if (!selectedPlot)
+      return
+    if (jobToDo === "place") {
+      if (pickedItem.type !== "dirt" || selectedPlot.dirt)
+        return
+      const newPlot = { ...selectedPlot, dirt: createDirt(game.player.inv.dirt[pickedItem?.index]) }
+      setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
+      handleItemRemoval()
+      setSelectedPlot(null)
+    }
   }
 
-  function handleInvItems(item:invItem){
+  function handleInvItems(item: invItem) {
     //basically if you click the same thing twice it deselects
-    if(item===null)
+    if (item === null)
       setPickedItem(null)
-    else if(item?.type===pickedItem?.type&&item?.index===pickedItem?.index)
+    else if (item?.type === pickedItem?.type && item?.index === pickedItem?.index)
       setPickedItem(null)
-    else 
+    else
       setPickedItem(item)
   }
 
   //literally what the name says
-  function getPickedItem(){
-    if(!pickedItem)
+  function getPickedItem() {
+    if (!pickedItem)
       return null
-    if(pickedItem.type==="seed")
+    if (pickedItem.type === "seed")
       return game.player.inv.seeds[pickedItem.index]
-    if(pickedItem.type==="dirt")
+    if (pickedItem.type === "dirt")
       return game.player.inv.dirt[pickedItem.index]
-    if(pickedItem.type==="crop")
+    if (pickedItem.type === "crop")
       return game.player.inv.crops[pickedItem.index]
   }
 
   //changes teh specific plot w/ same id
-  function handlePlot(plot:plot){
-    if(pickedItem?.type==="dirt"&&!plot.dirt){
-      plot={...plot,dirt:createDirt(game.player.inv.dirt[pickedItem.index])}
+  function handlePlot(plot: plot) {
+    if (pickedItem?.type === "dirt" && !plot.dirt) {
+      plot = { ...plot, dirt: createDirt(game.player.inv.dirt[pickedItem.index]) }
       handleItemRemoval()
     }
-    setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===plot.id ? plot:p)}))
+    setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === plot.id ? plot : p) }))
   }
 
   //basically this removes the picked item
   //so if u use an item in your inventory
   //u cant use it anymore
-  function handleItemRemoval(){
-    if(!pickedItem)
+  function handleItemRemoval() {
+    if (!pickedItem)
       return
-    setGame(prev=>{
-      const inv={...prev.player.inv}
-      if(pickedItem.type==="seed")
-        inv.seeds = inv.seeds.filter((seed,i)=>i!==pickedItem.index)
-      if(pickedItem.type==="dirt")
-        inv.dirt = inv.dirt.filter((dirt,i)=>i!==pickedItem.index)
-      if(pickedItem.type==="crop")
-        inv.crops = inv.crops.filter((crop,i)=>i!==pickedItem.index)
-      return{...prev,player:{...prev.player,inv:{...inv}}} 
+    setGame(prev => {
+      const inv = { ...prev.player.inv }
+      if (pickedItem.type === "seed")
+        inv.seeds = inv.seeds.filter((seed, i) => i !== pickedItem.index)
+      if (pickedItem.type === "dirt")
+        inv.dirt = inv.dirt.filter((dirt, i) => i !== pickedItem.index)
+      if (pickedItem.type === "crop")
+        inv.crops = inv.crops.filter((crop, i) => i !== pickedItem.index)
+      return { ...prev, player: { ...prev.player, inv: { ...inv } } }
     })
-    setPickedItem(null)     
+    setPickedItem(null)
   }
 
   return (
@@ -91,7 +96,7 @@ function App() {
 
       <div className='farm'>
         {game.plots.map(plot => (
-          <Plot plot={plot} selected={selectedPlot === plot} select={() => {handlePlot(plot), setSelectedPlot(plot)}}></Plot>
+          <Plot plot={plot} selected={selectedPlot === plot} select={() => selectedPlot === plot ? setSelectedPlot(null) : setSelectedPlot(plot)}></Plot>
         ))}
         <Player pos={playerPos} move={setPlayerPos}></Player>
       </div>
