@@ -1,7 +1,9 @@
-import type { cropName, dirtType, growth, inventory, seedLifeState, seedName } from "../type";
+import type { cropName, dirtType, growth, inventory, invItem, seedLifeState, seedName } from "../type";
 import "./invbar.css"
 interface invbar {
-    inv: inventory
+    inv: inventory,
+    picked: invItem,
+    setPicked:(item:invItem)=>void
 }
 
 function getSeedNames(name: seedName) {
@@ -65,10 +67,10 @@ function getPlantOrHarvest(stage:growth){
         return "Wasted"
 }
 
-function InvBar({ inv }: invbar) {
-    const seeds = [...inv.seeds.map(seed => ({ type: "seed" as const, item: seed }))]
-    const dirt = [...inv.dirt.map((dirt, i) => ({ type: "dirt" as const, item: dirt }))]
-    const crops = [...inv.crops.map(crop => ({ type: "crop" as const, item: crop }))]
+function InvBar({ inv,picked,setPicked }: invbar) {
+    const seeds = [...inv.seeds.map((seed,i) => ({ type: "seed" as const, item: seed,index:i }))]
+    const dirt = [...inv.dirt.map((dirt, i) => ({ type: "dirt" as const, item: dirt,index:i }))]
+    const crops = [...inv.crops.map((crop,i) => ({ type: "crop" as const, item: crop,index:i }))]
     const items = [...seeds, ...dirt, ...crops]
 
     return (
@@ -77,7 +79,7 @@ function InvBar({ inv }: invbar) {
             <summary className="invTitle">Inventory</summary>
             <div className="slots">
                 {items.map((item, i) => (
-                    <div className="slot">
+                    <div className={`slot ${picked?.type===item.type && picked.index===item.index ? "picked":""}`} onClick={()=>setPicked({type:item.type,index:item.index})}>
                         <p className="number">{i + 1}</p>
 
                         {item.type === "seed" && (

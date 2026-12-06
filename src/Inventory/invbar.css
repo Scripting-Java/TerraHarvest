@@ -68,3 +68,8 @@
     border-radius: 15px;
     color:white
 }
+
+.slot.picked{
+   border: 3px solid #8bd49a;
+    background: #625858;
+}

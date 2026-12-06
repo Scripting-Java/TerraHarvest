@@ -103,3 +103,9 @@ export interface game{
 //upon buying a crop, you only have a certain amount of time
 //to plant, till, harvest, and do all jobs.
 //If you fail, you lose the crop
+
+export type invItem = {type:"seed", index:number}|{type:"dirt", index:number}|{type:"crop", index:number}|null
+// this is for an inventory object. so basically you can select
+//an object in your inventory hotbar. If a seed is selected
+//then you get seed and the index number it was at.
+//if nothing is selected, then it's null

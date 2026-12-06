@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import { start } from './start'
 import Player from './Player/player'
-import type { plot } from './type'
+import { type invItem, type plot } from './type'
 import Plot from './Plot/Plot'
 import type { job } from './type'
 import Job, { canDoJob } from './Jobs/job'
@@ -13,20 +13,31 @@ function App() {
   const [game, setGame] = useState(start)
   const [playerPos, setPlayerPos] = useState({ x: 550, y: 170 })
   const [selectedPlot, setSelectedPlot] = useState<plot | null>(null)
-  const [job,setJob] = useState<job>('till')
-  
-  function handleJob(jobToDo:job){
-    if(jobToDo===job){
-      if(!selectedPlot)
+  const [job, setJob] = useState<job>('till')
+  const [pickedItem,setPickedItem] = useState<invItem>(null)
+
+  //this needs work  btw
+  function handleJob(jobToDo: job) {
+    if (jobToDo === job) {
+      if (!selectedPlot)
         return
-      if(!canDoJob(selectedPlot,jobToDo))
+      if (!canDoJob(selectedPlot, jobToDo))
         return
-      return(
-        console.log("Performing ",jobToDo)
+      return (
+        console.log("Doing ", jobToDo)
       )
     }
     setJob(jobToDo)
   }
+
+  function handleInvItems(item:invItem){
+    //basically if you click the same thing twice it deselects
+    if(item?.type===pickedItem?.type&&item?.index===pickedItem?.index)
+      setPickedItem(null)
+    setPickedItem(item)
+  }
+
+
 
   return (
     <div>
@@ -39,13 +50,13 @@ function App() {
 
       <div className='farm'>
         {game.plots.map(plot => (
-          <Plot plot={plot} selected={selectedPlot===plot} select={()=>selectedPlot === plot ? setSelectedPlot(null) : setSelectedPlot(plot)}></Plot>
+          <Plot plot={plot} selected={selectedPlot === plot} select={() => selectedPlot === plot ? setSelectedPlot(null) : setSelectedPlot(plot)}></Plot>
         ))}
         <Player pos={playerPos} move={setPlayerPos}></Player>
       </div>
-    <Job job={job} setJob={setJob}></Job>
-    <PlotInfo plot={selectedPlot}></PlotInfo>
-    <InvBar inv={game.player.inv}></InvBar>
+      <Job job={job} setJob={setJob}></Job>
+      <PlotInfo plot={selectedPlot}></PlotInfo>
+      <InvBar inv={game.player.inv} picked={pickedItem} setPicked={setPickedItem}></InvBar>
     </div>
   )
 }
