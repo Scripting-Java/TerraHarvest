@@ -11,6 +11,14 @@ function getSeedNames(name: seedName) {
         return "Spud"
     if (name === "radishSeed")
         return "Radish"
+    if(name==="brocolliSeed")
+        return "Brocolli"
+    if(name==="carrotSeed")
+        return "Carrot"
+    if(name==="lettuceSeed")
+        return "Lettuce"
+    if(name==="riceSeed")
+        return "Rice"
 }
 function getDirtNames(name: dirtType) {
     if (name === "normal")
@@ -25,11 +33,19 @@ function getCropNames(name: cropName) {
         return "Potato"
     if (name === "radish")
         return "Radish"
+    if(name==="brocolli")
+        return "Brocolli"
+    if(name==="carrot")
+        return "Carrot"
+    if(name==="lettuce")
+        return "Lettuce"
+    if(name==="rice")
+        return "Rice"
 }
 function nameAssigner(name: string) {
-    const seedNames: seedName[] = ["radishSeed", "spud"]
+    const seedNames: seedName[] = ["radishSeed", "spud","brocolliSeed","carrotSeed","lettuceSeed"]
     const dirtNames: dirtType[] = ["fertile", "normal", "overused"]
-    const cropNames: cropName[] = ["potato", "radish"]
+    const cropNames: cropName[] = ["potato", "radish","brocolli","carrot","lettuce"]
     let type: "seed" | "dirt" | "crop" | "unsorted" = "unsorted"
     for (const seed of seedNames) {
         if (name === seed)

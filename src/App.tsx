@@ -40,7 +40,22 @@ function App() {
       setPickedItem(item)
   }
 
+  //literally what the name says
+  function getPickedItem(){
+    if(!pickedItem)
+      return null
+    if(pickedItem.type==="seed")
+      return game.player.inv.seeds[pickedItem.index]
+    if(pickedItem.type==="dirt")
+      return game.player.inv.dirt[pickedItem.index]
+    if(pickedItem.type==="crop")
+      return game.player.inv.crops[pickedItem.index]
+  }
 
+  //changes teh specific plot w/ same id
+  function handlePlot(plot:plot){
+    setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===plot.id ? plot:p)}))
+  }
 
   return (
     <div>
