@@ -8,7 +8,7 @@ import type { job } from './type'
 import Job, { canDoJob } from './Jobs/job'
 import PlotInfo from './Plot/plotInfo'
 import InvBar from './Inventory/invBar'
-import { createDirt } from './create'
+import { createCrop, createDirt } from './create'
 
 function App() {
   const [game, setGame] = useState(start)
@@ -22,18 +22,36 @@ function App() {
       setJob(jobToDo)
       return
     }
-    if (!pickedItem)
-      return
+
     if (!selectedPlot)
       return
+
     if (jobToDo === "place") {
+      if(!pickedItem)
+        return
       if (pickedItem.type !== "dirt" || selectedPlot.dirt)
         return
       const newPlot = { ...selectedPlot, dirt: createDirt(game.player.inv.dirt[pickedItem?.index]) }
       setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       handleItemRemoval()
-      setSelectedPlot(null)
+      setJob("wait")
+      setSelectedPlot(newPlot)
     }
+
+    if (jobToDo === "plant") {
+      if(!pickedItem)
+        return
+      if (pickedItem.type !== "seed" || selectedPlot.crop || !selectedPlot.dirt || selectedPlot.dirt.state !== "tilled")
+        return
+      const newPlot = { ...selectedPlot, crop: createCrop(game.player.inv.seeds[pickedItem.index]) }
+      setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
+      handleItemRemoval()
+      setJob("wait")
+      setSelectedPlot(newPlot)
+    }
+
+   
+
   }
 
   function handleInvItems(item: invItem) {
