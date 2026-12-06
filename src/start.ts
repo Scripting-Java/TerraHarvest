@@ -87,7 +87,7 @@ for(const crop of testCropNames){
     const tempCrop:crop = {
         name: crop,
         seed: tempSeed,
-        growth: "seed",
+        growth: "adult",
         growthTime: 0,
         water: "normal",
         value: 0

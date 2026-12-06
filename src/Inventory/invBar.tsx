@@ -61,8 +61,6 @@ function getHealth(health:seedLifeState){
 function getPlantOrHarvest(stage:growth){
     if(stage==="adult")
         return "Harvested"
-    if(stage==="seed")
-        return "Ready To Plant"
     if(stage==="withered")
         return "Wasted"
 }
