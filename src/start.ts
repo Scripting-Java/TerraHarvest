@@ -1,4 +1,4 @@
-import type { game, plot } from "./type";
+import type { game, plot, seed, seedName } from "./type";
 
 export function generateStartingFarm(): plot[] {
     const plots: plot[] = []
@@ -47,6 +47,36 @@ const tempPlot2: plot = {
     }
 }
 
+const testItems = [
+    {type:"seed",name:"spud"},
+    {type:"seed",name:"radishSeed"},
+    {type:"seed",name:"radishSeed"},
+    {type:"seed",name:"radishSeed"},
+    {type:"seed",name:"spud"},
+    {type:"seed",name:"spud"},
+    {type:"dirt",name:"normal"},
+    {type:"dirt",name:"overused"},
+    {type:"dirt",name:"fertile"},
+    {type:"dirt",name:"normal"},
+    {type:"crop",name:"potato"},
+    {type:"crop",name:"radish"},
+]
+const testSeedNames:seedName[] = testItems.filter(item=>item.type==="seed").map(item=>item.name as seedName)
+const testSeeds:seed[] = []
+for(const seed of testSeedNames){
+    const cost = Math.round(Math.random()*5*100)/100
+    const life = "fresh"
+    const time = Math.round(Math.random()*120*100)/100
+    const tempSeed:seed = {
+        name: seed,
+        cost: cost,
+        life: life,
+        time: time
+    }
+    testSeeds.push(tempSeed)
+}
+
+
 export function start(): game {
     return {
         plots: [tempPlot,tempPlot2,...generateStartingFarm()],
@@ -55,7 +85,7 @@ export function start(): game {
             target: null,
             cash: 100,
             inv: {
-                seeds: [],
+                seeds: [...testSeeds],
                 crops: [],
                 dirt: []
             }

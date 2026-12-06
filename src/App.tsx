@@ -5,8 +5,9 @@ import Player from './Player/player'
 import type { plot } from './type'
 import Plot from './Plot/Plot'
 import type { job } from './type'
-import Job from './Jobs/job'
+import Job, { canDoJob } from './Jobs/job'
 import PlotInfo from './Plot/plotInfo'
+import InvBar from './Inventory/invBar'
 
 function App() {
   const [game, setGame] = useState(start)
@@ -14,6 +15,19 @@ function App() {
   const [selectedPlot, setSelectedPlot] = useState<plot | null>(null)
   const [job,setJob] = useState<job>('till')
   
+  function handleJob(jobToDo:job){
+    if(jobToDo===job){
+      if(!selectedPlot)
+        return
+      if(!canDoJob(selectedPlot,jobToDo))
+        return
+      return(
+        console.log("Performing ",jobToDo)
+      )
+    }
+    setJob(jobToDo)
+  }
+
   return (
     <div>
       <h1>TerraHarvest</h1>
@@ -31,6 +45,7 @@ function App() {
       </div>
     <Job job={job} setJob={setJob}></Job>
     <PlotInfo plot={selectedPlot}></PlotInfo>
+    <InvBar inv={game.player.inv}></InvBar>
     </div>
   )
 }

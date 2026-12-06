@@ -1,0 +1,23 @@
+.invBar{
+    margin-top: 16px;
+}
+
+.slots{
+    display: flex;
+    gap:8px;
+    overflow-x:auto;
+}
+
+.slot{
+    height:100px;
+    width:100px;
+    padding:10px;
+    border:2px solid #ffc4c4;
+    border-radius: 15px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
