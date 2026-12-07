@@ -26,6 +26,15 @@ function App() {
     if (!selectedPlot)
       return
 
+    if(jobToDo==="till"){
+      if(!selectedPlot.dirt||selectedPlot.dirt.state==="tilled")
+        return
+      const newPlot = {...selectedPlot,dirt:{...selectedPlot.dirt,state:"tilled" as const}}
+      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id?newPlot:p)}))
+      setJob("wait")
+      setSelectedPlot(newPlot)
+    }
+    
     if (jobToDo === "place") {
       if(!pickedItem)
         return
