@@ -25,15 +25,6 @@ function App() {
 
     if (!selectedPlot)
       return
-
-    if(jobToDo==="till"){
-      if(!selectedPlot.dirt||selectedPlot.dirt.state==="tilled")
-        return
-      const newPlot = {...selectedPlot,dirt:{...selectedPlot.dirt,state:"tilled" as const}}
-      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id?newPlot:p)}))
-      setJob("wait")
-      setSelectedPlot(newPlot)
-    }
     
     if (jobToDo === "place") {
       if(!pickedItem)
@@ -47,6 +38,15 @@ function App() {
       setSelectedPlot(newPlot)
     }
 
+    if(jobToDo==="till"){
+      if(!selectedPlot.dirt||selectedPlot.dirt.state==="tilled")
+        return
+      const newPlot = {...selectedPlot,dirt:{...selectedPlot.dirt,state:"tilled" as const}}
+      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id?newPlot:p)}))
+      setJob("wait")
+      setSelectedPlot(newPlot)
+    }
+
     if (jobToDo === "plant") {
       if(!pickedItem)
         return
@@ -55,6 +55,15 @@ function App() {
       const newPlot = { ...selectedPlot, crop: createCrop(game.player.inv.seeds[pickedItem.index]) }
       setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       handleItemRemoval()
+      setJob("wait")
+      setSelectedPlot(newPlot)
+    }
+
+    if(jobToDo==="water"){
+      if(!selectedPlot.crop||selectedPlot.crop.water==="normal")
+        return
+      const newPlot = {...selectedPlot,crop:{...selectedPlot.crop,water:"normal" as const}}
+      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id ? newPlot:p)}))
       setJob("wait")
       setSelectedPlot(newPlot)
     }
@@ -80,6 +89,7 @@ function App() {
       setJob("wait")
       setSelectedPlot(newPlot)
     }
+
   }
 
   function handleInvItems(item: invItem) {
@@ -90,27 +100,6 @@ function App() {
       setPickedItem(null)
     else
       setPickedItem(item)
-  }
-
-  //literally what the name says
-  function getPickedItem() {
-    if (!pickedItem)
-      return null
-    if (pickedItem.type === "seed")
-      return game.player.inv.seeds[pickedItem.index]
-    if (pickedItem.type === "dirt")
-      return game.player.inv.dirt[pickedItem.index]
-    if (pickedItem.type === "crop")
-      return game.player.inv.crops[pickedItem.index]
-  }
-
-  //changes teh specific plot w/ same id
-  function handlePlot(plot: plot) {
-    if (pickedItem?.type === "dirt" && !plot.dirt) {
-      plot = { ...plot, dirt: createDirt(game.player.inv.dirt[pickedItem.index]) }
-      handleItemRemoval()
-    }
-    setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === plot.id ? plot : p) }))
   }
 
   //basically this removes the picked item
