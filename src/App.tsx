@@ -50,8 +50,27 @@ function App() {
       setSelectedPlot(newPlot)
     }
 
-   
+    if(jobToDo==="clear"){
+      if(!selectedPlot.crop||selectedPlot.crop.growth!=="withered")
+        return
+      const newPlot={...selectedPlot,crop:null}
+      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id ? newPlot:p)}))
+      setJob("wait")
+      setSelectedPlot(newPlot)
+    }
 
+    if(jobToDo==="harvest"){
+      if(!selectedPlot.crop||selectedPlot.crop.growth!=="adult")
+        return
+      const crop = selectedPlot.crop
+      const newPlot = {...selectedPlot,crop:null}
+      setGame(prev=>({...prev, 
+        plots:prev.plots.map(p=>p.id===newPlot.id?newPlot:p),
+        player:{...prev.player,inv:{...prev.player.inv,crops:[...prev.player.inv.crops,crop]}}
+      }))
+      setJob("wait")
+      setSelectedPlot(newPlot)
+    }
   }
 
   function handleInvItems(item: invItem) {
