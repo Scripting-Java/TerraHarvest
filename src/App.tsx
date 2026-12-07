@@ -4,7 +4,7 @@ import { start } from './start'
 import Player from './Player/player'
 import { type invItem, type plot } from './type'
 import Plot from './Plot/Plot'
-import type { growth, job } from './type'
+import type { growth, job, watered } from './type'
 import PlotInfo from './Plot/plotInfo'
 import InvBar from './Inventory/invBar'
 import { createCrop, createDirt } from './create'
@@ -16,6 +16,7 @@ function App() {
   const [selectedPlot, setSelectedPlot] = useState<plot | null>(null)
   const [job, setJob] = useState<job>('till')
   const [pickedItem, setPickedItem] = useState<invItem>(null)
+  const [time, setTime] = useState(0)
 
   function handleJob(jobToDo: job) {
     if (jobToDo !== job) {
@@ -25,9 +26,9 @@ function App() {
 
     if (!selectedPlot)
       return
-    
+
     if (jobToDo === "place") {
-      if(!pickedItem)
+      if (!pickedItem)
         return
       if (pickedItem.type !== "dirt" || selectedPlot.dirt)
         return
@@ -38,56 +39,57 @@ function App() {
       setSelectedPlot(newPlot)
     }
 
-    if(jobToDo==="till"){
-      if(!selectedPlot.dirt||selectedPlot.dirt.state==="tilled")
+    if (jobToDo === "till") {
+      if (!selectedPlot.dirt || selectedPlot.dirt.state === "tilled")
         return
-      const newPlot = {...selectedPlot,dirt:{...selectedPlot.dirt,state:"tilled" as const}}
-      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id?newPlot:p)}))
+      const newPlot = { ...selectedPlot, dirt: { ...selectedPlot.dirt, state: "tilled" as const } }
+      setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       setJob("wait")
       setSelectedPlot(newPlot)
     }
 
     if (jobToDo === "plant") {
-      if(!pickedItem)
+      if (!pickedItem)
         return
       if (pickedItem.type !== "seed" || selectedPlot.crop || !selectedPlot.dirt || selectedPlot.dirt.state !== "tilled")
         return
-      const seed = game.player.inv.seeds.find(seed=>seed.id===pickedItem.id)
-      if(!seed)
+      const seed = game.player.inv.seeds.find(seed => seed.id === pickedItem.id)
+      if (!seed)
         return
-      const newPlot = { ...selectedPlot, crop: createCrop(seed)}
+      const newPlot = { ...selectedPlot, crop: createCrop(seed) }
       setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       handleItemRemoval()
       setJob("wait")
       setSelectedPlot(newPlot)
     }
 
-    if(jobToDo==="water"){
-      if(!selectedPlot.crop||selectedPlot.crop.water==="normal")
+    if (jobToDo === "water") {
+      if (!selectedPlot.crop || selectedPlot.crop.water === "normal")
         return
-      const newPlot = {...selectedPlot,crop:{...selectedPlot.crop,water:"normal" as const}}
-      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id ? newPlot:p)}))
+      const newPlot = { ...selectedPlot, crop: { ...selectedPlot.crop, water: "normal" as const, wateredAt: time } }
+      setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       setJob("wait")
       setSelectedPlot(newPlot)
     }
 
-    if(jobToDo==="clear"){
-      if(!selectedPlot.crop||selectedPlot.crop.growth!=="withered")
+    if (jobToDo === "clear") {
+      if (!selectedPlot.crop || selectedPlot.crop.growth !== "withered")
         return
-      const newPlot={...selectedPlot,crop:null}
-      setGame(prev=>({...prev,plots:prev.plots.map(p=>p.id===newPlot.id ? newPlot:p)}))
+      const newPlot = { ...selectedPlot, crop: null }
+      setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       setJob("wait")
       setSelectedPlot(newPlot)
     }
 
-    if(jobToDo==="harvest"){
-      if(!selectedPlot.crop||selectedPlot.crop.growth!=="adult")
+    if (jobToDo === "harvest") {
+      if (!selectedPlot.crop || selectedPlot.crop.growth !== "adult")
         return
       const crop = selectedPlot.crop
-      const newPlot = {...selectedPlot,crop:null}
-      setGame(prev=>({...prev, 
-        plots:prev.plots.map(p=>p.id===newPlot.id?newPlot:p),
-        player:{...prev.player,inv:{...prev.player.inv,crops:[...prev.player.inv.crops,crop]}}
+      const newPlot = { ...selectedPlot, crop: null }
+      setGame(prev => ({
+        ...prev,
+        plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p),
+        player: { ...prev.player, inv: { ...prev.player.inv, crops: [...prev.player.inv.crops, crop] } }
       }))
       setJob("wait")
       setSelectedPlot(newPlot)
@@ -113,7 +115,7 @@ function App() {
     setGame(prev => {
       const inv = { ...prev.player.inv }
       if (pickedItem.type === "seed")
-        inv.seeds = inv.seeds.filter(seed => seed.id!==pickedItem.id)
+        inv.seeds = inv.seeds.filter(seed => seed.id !== pickedItem.id)
       if (pickedItem.type === "dirt")
         inv.dirt = inv.dirt.filter((dirt, i) => i !== pickedItem.index)
       if (pickedItem.type === "crop")
@@ -123,52 +125,69 @@ function App() {
     setPickedItem(null)
   }
 
+  //basically a game tick timer that increases every second
+  useEffect(() => {
+    const timer = setInterval(() => { setTime(prev => prev + 1) }, 1000)
+  }, [])
+
   //seed decay 
-  useEffect(()=>{
-    const timer = setInterval(()=>{
-    //basically what all this slop does is it decreases
-    //every seed's expiry time by 1 such that they get 1
-    //second closer to decaying
-    //now i could have been nice and split it up into multiple
-    //lines, but this doesn't throw an error and there's an
-    //70% chance it'll work the first time, and if it does
-    //i won't touch it again
-    //otherwise ill rewrite it from scratch in the same
-    //horrible format
-    setGame(prev=>({...prev,player:{...prev.player,inv:{...prev.player.inv,seeds:prev.player.inv.seeds.map(seed=>({...seed,time:Math.max(0,seed.time-1)})).filter(seed=>seed.time>0)}}}))},1000)
-    return()=>clearInterval(timer)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      //basically what all this slop does is it decreases
+      //every seed's expiry time by 1 such that they get 1
+      //second closer to decaying
+      //now i could have been nice and split it up into multiple
+      //lines, but this doesn't throw an error and there's an
+      //70% chance it'll work the first time, and if it does
+      //i won't touch it again
+      //otherwise ill rewrite it from scratch in the same
+      //horrible format
+      setGame(prev => ({ ...prev, player: { ...prev.player, inv: { ...prev.player.inv, seeds: prev.player.inv.seeds.map(seed => ({ ...seed, time: Math.max(0, seed.time - 1) })).filter(seed => seed.time > 0) } } }))
+    }, 1000)
+    return () => clearInterval(timer)
   }, [])
 
   //crop growth
-  useEffect(()=>{
-    const timer = setInterval(()=>{
+  useEffect(() => {
+    const timer = setInterval(() => {
       //basically all this does is it decrements the amount of
       //time a plant needs to grow depending on the hydration state
       //since dehydrated plants don't grow, you only see 1 second 
       //worth of growth every 10 second, 1 second for normal,
       //and 0.7 seconds for overhydrated plants because
       //you don't want to drown them obviously.
-      setGame(prev=>({...prev,plots:prev.plots.map(plot=>{
-        if(!plot.crop||plot.crop.growth==="withered"||plot.crop.growth==="adult")
-          return plot
-        let growthMult = 1
-        if(plot.crop.water==="overhydrated")
-          growthMult=0.7
-        if(plot.crop.water==="dehydrated")
-          growthMult=0.1
-        const growthTime = Math.max(0,plot.crop.growthTime-growthMult)
-        let growth:growth = plot.crop.growth
-        if(growthTime === 0)
-          growth="adult"
-        else if(growthTime<=30)
-          growth="sprout"
-        return{...plot,crop:{...plot.crop,growthTime,growth}}
-      })}))
-    },1000)
-    return ()=>clearInterval(timer)
-  },[])
-  
-    
+      setGame(prev => ({
+        ...prev, plots: prev.plots.map(plot => {
+          if (!plot.crop || plot.crop.growth === "withered" || plot.crop.growth === "adult")
+            return plot
+          let growthMult = 1
+          if (plot.crop.water === "overhydrated")
+            growthMult = 0.7
+          if (plot.crop.water === "dehydrated")
+            growthMult = 0.1
+          const growthTime = Math.max(0, plot.crop.growthTime - growthMult)
+          let lastWatered = plot.crop.wateredAt
+          if (lastWatered === undefined)
+            lastWatered = 0
+          let water: watered
+          let growth: growth = plot.crop.growth
+          if (growthTime === 0)
+            growth = "adult"
+          else if (growthTime <= 30)
+            growth = "sprout"
+          if (time - lastWatered >= 15) {
+            water = "dehydrated"
+            if (time - lastWatered >= 30)
+              growth = "withered"
+          }
+          else
+            water=plot.crop.water
+          return { ...plot, crop: { ...plot.crop, growthTime, growth, water } }
+        })
+      }))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [time])
 
   return (
     <div>

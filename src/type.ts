@@ -49,6 +49,7 @@ export interface crop{
     growthTime:number,
     water: watered,
     value:number,
+    wateredAt?:number
 }
 //a crop structure. Seed might not be needed here, but
 //added just in case.
