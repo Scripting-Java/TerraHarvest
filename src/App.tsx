@@ -56,7 +56,7 @@ function App() {
       const seed = game.player.inv.seeds.find(seed => seed.id === pickedItem.id)
       if (!seed)
         return
-      const newPlot = { ...selectedPlot, crop: createCrop(seed) }
+      const newPlot = { ...selectedPlot, crop: {...createCrop(seed),wateredAt:time}}
       setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       handleItemRemoval()
       setJob("wait")
@@ -128,6 +128,7 @@ function App() {
   //basically a game tick timer that increases every second
   useEffect(() => {
     const timer = setInterval(() => { setTime(prev => prev + 1) }, 1000)
+    return ()=>clearInterval(timer)
   }, [])
 
   //seed decay 
@@ -188,6 +189,20 @@ function App() {
     }, 1000)
     return () => clearInterval(timer)
   }, [time])
+
+  //since these effects change plot data and the info menu
+  //doesn't update, you could be thinking that you have 15
+  //seconds left when really the crop expired 5 seconds ago
+  //so this next effect fixes that by updating your selected plot
+  useEffect(()=>{
+    if(selectedPlot){
+      const newPlot = game.plots.find(p=>p.id===selectedPlot.id)
+      if(newPlot)
+        setSelectedPlot(newPlot)
+      else
+        setSelectedPlot(null)
+    }
+  },[game.plots])
 
   return (
     <div>
