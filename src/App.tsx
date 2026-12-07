@@ -4,7 +4,7 @@ import { start } from './start'
 import Player from './Player/player'
 import { type invItem, type plot } from './type'
 import Plot from './Plot/Plot'
-import type { growth, job, watered } from './type'
+import type { growth, job, soilWetness, watered } from './type'
 import PlotInfo from './Plot/plotInfo'
 import InvBar from './Inventory/invBar'
 import { createCrop, createDirt } from './create'
@@ -64,9 +64,16 @@ function App() {
     }
 
     if (jobToDo === "water") {
-      if (!selectedPlot.crop || selectedPlot.crop.water === "normal")
+      if (!selectedPlot.dirt)
         return
-      const newPlot = { ...selectedPlot, crop: { ...selectedPlot.crop, water: "normal" as const, wateredAt: time } }
+      if(selectedPlot.crop&&(selectedPlot.crop.growth==="adult"||selectedPlot.crop.growth==="withered"))
+        return
+      let newWetness:soilWetness
+      if(selectedPlot.dirt.wetness==="dry")
+        newWetness="normal"
+      else
+        newWetness="wet"
+      const newPlot = { ...selectedPlot, dirt:{...selectedPlot.dirt,wetness:newWetness,moistenedAt:time}, crop: selectedPlot.crop ? { ...selectedPlot.crop, water: selectedPlot.crop.water ==="normal" ? "overhydrated" as const:"normal" as const, wateredAt: time }:null}
       setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       setJob("wait")
       setSelectedPlot(newPlot)
@@ -158,7 +165,6 @@ function App() {
 
   //crop growth
   useEffect(() => {
-    const timer = setInterval(() => {
       //basically all this does is it decrements the amount of
       //time a plant needs to grow depending on the hydration state
       //since dehydrated plants don't grow, you only see 1 second 
@@ -172,6 +178,8 @@ function App() {
           let growthMult = 1
           if (plot.crop.water === "overhydrated")
             growthMult = 0.7
+          if(plot.crop.name==="rice"&&plot.dirt?.wetness==="wet")
+            growthMult=1.5
           if (plot.crop.water === "dehydrated")
             growthMult = 0.1
           const growthTime = Math.max(0, plot.crop.growthTime - growthMult)
@@ -194,10 +202,23 @@ function App() {
           return { ...plot, crop: { ...plot.crop, growthTime, growth, water } }
         })
       }))
-    }, 1000)
-    return () => clearInterval(timer)
   }, [time])
 
+  //soil drying
+  useEffect(()=>{
+    setGame(prev=>({...prev,pltos:prev.plots.map(plot=>{
+      if(!plot.dirt||!plot.dirt.moistenedAt)
+        return plot
+      const timeDiff = time-plot.dirt.moistenedAt
+      if(timeDiff>=60)
+        return{...plot,dirst:{...plot.dirt,wetness:"dry",moistenedAt:undefined}}
+      if(timeDiff>=30&&plot.dirt.wetness==="wet")
+        return{...plot,dirt:{...plot.dirt,wetness:"normal"}}
+      if(timeDiff>=30&&plot.dirt.wetness==="normal")
+        return{...plot.dirt,wetness:"dry",moistenedAt:undefined}
+      return plot
+    })}))
+  },[time])
   //since these effects change plot data and the info menu
   //doesn't update, you could be thinking that you have 15
   //seconds left when really the crop expired 5 seconds ago

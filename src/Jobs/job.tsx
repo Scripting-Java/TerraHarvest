@@ -16,10 +16,10 @@ export function getNextJobText(plot: plot) {
         action = "Plant A Crop"
     else if (plot.crop.growth === "adult")
         action = "Harvest"
-    else if (plot.crop.water === "dehydrated")
-        action = "Water"
     else if (plot.crop.growth === "withered")
         action = "Clear"
+    else if (plot.crop.water === "dehydrated")
+        action = "Water"
     else if (plot.dirt.uses > plot.dirt.totLifespan)
         action = "Apply New Soil"
     else

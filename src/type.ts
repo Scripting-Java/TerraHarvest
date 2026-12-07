@@ -60,7 +60,8 @@ export interface dirt{
     wetness:soilWetness
     cost:number,
     uses:number,
-    totLifespan:number
+    totLifespan:number,
+    moistenedAt?:number
 }
 //dirt!
 //dirt has its own costs and stuff

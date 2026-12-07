@@ -43,9 +43,9 @@ function getCropNames(name: cropName) {
         return "Rice"
 }
 function nameAssigner(name: string) {
-    const seedNames: seedName[] = ["radishSeed", "spud","brocolliSeed","carrotSeed","lettuceSeed"]
+    const seedNames: seedName[] = ["radishSeed", "spud","brocolliSeed","carrotSeed","lettuceSeed","riceSeed"]
     const dirtNames: dirtType[] = ["fertile", "normal", "overused"]
-    const cropNames: cropName[] = ["potato", "radish","brocolli","carrot","lettuce"]
+    const cropNames: cropName[] = ["potato", "radish","brocolli","carrot","lettuce","rice"]
     let type: "seed" | "dirt" | "crop" | "unsorted" = "unsorted"
     for (const seed of seedNames) {
         if (name === seed)

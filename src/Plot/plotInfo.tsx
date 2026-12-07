@@ -40,7 +40,7 @@ function PlotInfo({ plot }: plotInfo) {
                             <p>Health: {plot.dirt.health}</p>
                             <p>State: {plot.dirt.state}</p>
                             <p>Moisture: {plot.dirt.wetness}</p>
-                            <p>Uses Left: {plot.dirt.uses}/{plot.dirt.totLifespan}</p>
+                            <p>Uses Left: {plot.dirt.totLifespan-plot.dirt.uses}/{plot.dirt.totLifespan}</p>
                         </div>
                     ) :
                         (<h3>No Soil!</h3>)}</div>
