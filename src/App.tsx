@@ -85,7 +85,15 @@ function App() {
       if (!selectedPlot.crop || selectedPlot.crop.growth !== "adult")
         return
       const crop = selectedPlot.crop
-      const newPlot = { ...selectedPlot, crop: null }
+      let newDirt =selectedPlot.dirt
+      if(newDirt){
+        const uses=newDirt.uses+1
+        if(uses>=newDirt.totLifespan)
+          newDirt=null
+        else
+          newDirt={...newDirt,uses:uses}
+      }
+      const newPlot = { ...selectedPlot, crop: null, dirt:newDirt}
       setGame(prev => ({
         ...prev,
         plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p),

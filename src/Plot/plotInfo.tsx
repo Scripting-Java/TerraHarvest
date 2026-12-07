@@ -1,33 +1,33 @@
 import type { plot } from "../type";
 import "./plotInfo.css"
 interface plotInfo {
-    plot: plot|null
+    plot: plot | null
 }
 function PlotInfo({ plot }: plotInfo) {
     if (!plot) {
         return (null)
     }
     let action = ""
-    if(!plot.dirt)
+    if (!plot.dirt)
         action = "Apply Soil"
-    else if(plot.dirt.state==="natural")
-        action="Till Soil"
-    else if(!plot.crop)
-        action="Plant A Crop"
-    else if(plot.crop.growth==="adult")
-        action="Harvest"
-    else if(plot.crop.water==="dehydrated")
-        action="Water"
-    else if(plot.crop.growth==="withered")
+    else if (plot.dirt.state === "natural")
+        action = "Till Soil"
+    else if (!plot.crop)
+        action = "Plant A Crop"
+    else if (plot.crop.growth === "adult")
+        action = "Harvest"
+    else if (plot.crop.growth === "withered")
         action = "Clear"
-    else if(plot.dirt.uses>plot.dirt.totLifespan)
-        action= "Apply New Soil"
+    else if (plot.crop.water === "dehydrated")
+        action = "Water"
+    else if (plot.dirt.uses > plot.dirt.totLifespan)
+        action = "Apply New Soil"
     else
-        action="Wait"
-    
-    
+        action = "Wait"
+
+
     return (
-        <div className="plotInfo" style={{left:`${plot.position.x*100+250}px`,top:`${plot.position.y*74+300}px`}}>
+        <div className="plotInfo" style={{ left: `${plot.position.x * 100 + 250}px`, top: `${plot.position.y * 74 + 300}px` }}>
             <summary>Plot Info</summary>
             <div>
                 <p>Id: {plot.id}</p>

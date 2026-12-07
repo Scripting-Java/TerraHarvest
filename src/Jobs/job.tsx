@@ -36,16 +36,16 @@ export function getNextJob(plot: plot): job {
         return "plant"
     else if (plot.crop.growth === "adult")
         return "harvest"
-    else if (plot.crop.water === "dehydrated")
-        return "water"
     else if (plot.crop.growth === "withered")
         return "clear"
+    else if (plot.crop.water === "dehydrated")
+        return "water"
     else
         return "wait"
 }
 
 export function canDoJob(plot: plot, job: job) {
-    return getNextJob(plot)===job
+    return getNextJob(plot) === job
 }
 
 
