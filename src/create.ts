@@ -53,13 +53,23 @@ export function createCrop(seed:seed): crop{
         growthTime=Math.floor(80+Math.random()*20)
         value = 80*(Math.random()+0.55)
     }
+    let growthMult = 1
+    let valueMult = 1
+    if(seed.life==="fresh"){
+        growthMult=0.85
+        valueMult=1.2
+    }
+    if(seed.life==="old"){
+        growthMult=1.2
+        valueMult=0.8
+    }
     const crop:crop = {
         name: cropName,
         seed: seed,
         growth: "seed",
-        growthTime: growthTime,
+        growthTime: Math.floor(growthMult*growthTime),
         water: "normal",
-        value: value
+        value: value*valueMult
     }
     return crop
 }
