@@ -21,7 +21,7 @@ const tempPlot: plot = {
     position: {x: 1,y: 0},
     
     crop: {name: "potato",
-        seed: {name: "spud",cost: 10,life: "withered",time: 10},
+        seed: {name: "spud",cost: 10,life: "withered",time: 10,id:0},
         growth: "seed",growthTime: 0,water: "normal",value: 0},
     
     dirt: {
@@ -37,7 +37,7 @@ const tempPlot2: plot = {
 
     crop: {
         name: "radish",
-        seed: {name: "radishSeed",cost: 15,life: "withered",time: 8},
+        seed: {name: "radishSeed",cost: 15,life: "withered",time: 8,id:0},
         growth: "seed",growthTime: 10,water: "normal",value: 10
     },
     
@@ -63,6 +63,7 @@ const testItems = [
 ]
 const testSeedNames:seedName[] = testItems.filter(item=>item.type==="seed").map(item=>item.name as seedName)
 const testSeeds:seed[] = []
+let id =0
 for(const seed of testSeedNames){
     const life = "fresh"
     const time = Math.round(Math.random()*120*100)/100
@@ -70,20 +71,25 @@ for(const seed of testSeedNames){
         name: seed,
         cost: 0,
         life: life,
-        time: time
+        time: time,
+        id:id
     }
+    id++
     testSeeds.push(tempSeed)
 }
 
 const testCropNames:cropName[] = testItems.filter(item=>item.type==="crop").map(item=>item.name as cropName)
 const testCrops:crop[] = []
+id = 0
 for(const crop of testCropNames){ 
     const tempSeed:seed = {
         name: "spud",
         cost: 0,
         life: "fresh",
-        time: 1
+        time: 1,
+        id:id
     }
+    id++
     const tempCrop:crop = {
         name: crop,
         seed: tempSeed,

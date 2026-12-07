@@ -52,7 +52,10 @@ function App() {
         return
       if (pickedItem.type !== "seed" || selectedPlot.crop || !selectedPlot.dirt || selectedPlot.dirt.state !== "tilled")
         return
-      const newPlot = { ...selectedPlot, crop: createCrop(game.player.inv.seeds[pickedItem.index]) }
+      const seed = game.player.inv.seeds.find(seed=>seed.id===pickedItem.id)
+      if(!seed)
+        return
+      const newPlot = { ...selectedPlot, crop: createCrop(seed)}
       setGame(prev => ({ ...prev, plots: prev.plots.map(p => p.id === newPlot.id ? newPlot : p) }))
       handleItemRemoval()
       setJob("wait")
@@ -111,7 +114,7 @@ function App() {
     setGame(prev => {
       const inv = { ...prev.player.inv }
       if (pickedItem.type === "seed")
-        inv.seeds = inv.seeds.filter((seed, i) => i !== pickedItem.index)
+        inv.seeds = inv.seeds.filter(seed => seed.id!==pickedItem.id)
       if (pickedItem.type === "dirt")
         inv.dirt = inv.dirt.filter((dirt, i) => i !== pickedItem.index)
       if (pickedItem.type === "crop")

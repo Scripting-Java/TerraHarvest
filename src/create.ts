@@ -64,12 +64,13 @@ export function createCrop(seed:seed): crop{
     return crop
 }
 
-export function createSeed(name:seedName,cost:number): seed{
+export function createSeed(name:seedName,cost:number,id:number): seed{
     const seed:seed = {
         name: name,
         cost: cost,
         life: "decent",
-        time: 0
+        time: 0,
+        id:id
     }
     const temp = Math.random()
     if(temp>0.65)

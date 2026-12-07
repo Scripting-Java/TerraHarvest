@@ -84,7 +84,7 @@ function getPlantOrHarvest(stage:growth){
 }
 
 function InvBar({ inv,picked,setPicked }: invbar) {
-    const seeds = [...inv.seeds.map((seed,i) => ({ type: "seed" as const, item: seed,index:i }))]
+    const seeds = [...inv.seeds.map((seed,i) => ({ type: "seed" as const, item: seed,index:i,id:seed.id}))]
     const dirt = [...inv.dirt.map((dirt, i) => ({ type: "dirt" as const, item: dirt,index:i }))]
     const crops = [...inv.crops.map((crop,i) => ({ type: "crop" as const, item: crop,index:i }))]
     const items = [...seeds, ...dirt, ...crops]
@@ -95,7 +95,7 @@ function InvBar({ inv,picked,setPicked }: invbar) {
             <summary className="invTitle">Inventory</summary>
             <div className="slots">
                 {items.map((item, i) => (
-                    <div className={`slot ${picked?.type===item.type && picked.index===item.index ? "picked":""}`} onClick={()=>setPicked({type:item.type,index:item.index})}>
+                    <div className={`slot ${picked?.type===item.type && picked.index===item.index ? "picked":""}`} onClick={()=>setPicked(item.type==="seed" ? {type:"seed",index:item.index,id:item.id}:{type:item.type,index:item.index})}>
                         <p className="number">{i + 1}</p>
 
                         {item.type === "seed" && (

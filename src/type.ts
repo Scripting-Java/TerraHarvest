@@ -37,7 +37,8 @@ export interface seed{
     name:seedName,
     cost:number,
     life: seedLifeState,
-    time:number
+    time:number,
+    id:number
 }
 //wow a seed!
 
@@ -104,8 +105,9 @@ export interface game{
 //to plant, till, harvest, and do all jobs.
 //If you fail, you lose the crop
 
-export type invItem = {type:"seed", index:number}|{type:"dirt", index:number}|{type:"crop", index:number}|null
+export type invItem = {type:"seed", index:number,id?:number}|{type:"dirt", index:number}|{type:"crop", index:number}|null
 // this is for an inventory object. so basically you can select
 //an object in your inventory hotbar. If a seed is selected
 //then you get seed and the index number it was at.
 //if nothing is selected, then it's null
+//NEW EDIT: making an id so we know when the crop expires
