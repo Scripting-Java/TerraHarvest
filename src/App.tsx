@@ -133,9 +133,9 @@ function App() {
       if (pickedItem.type === "seed")
         inv.seeds = inv.seeds.filter(seed => seed.id !== pickedItem.id)
       if (pickedItem.type === "dirt")
-        inv.dirt = inv.dirt.filter((dirt, i) => i !== pickedItem.index)
+        inv.dirt = inv.dirt.filter((_, i) => i !== pickedItem.index)
       if (pickedItem.type === "crop")
-        inv.crops = inv.crops.filter((crop, i) => i !== pickedItem.index)
+        inv.crops = inv.crops.filter((_, i) => i !== pickedItem.index)
       return { ...prev, player: { ...prev.player, inv: { ...inv } } }
     })
     setPickedItem(null)
@@ -318,7 +318,7 @@ function App() {
       )}
       <button onClick={handleBuyPlot}>Buy Plot ($50)</button>
       <button onClick={buyDirt}>Buy Dirt($15)</button>
-      <button onClick={buySeed}>Buy Seed($20)</button>
+      <button onClick={buySeed}>Buy Random Seed($20)</button>
 
       <div className='farm'>
         {game.plots.map(plot => (

@@ -82,7 +82,7 @@ for(const seed of testSeedNames){
 const testCropNames:cropName[] = testItems.filter(item=>item.type==="crop").map(item=>item.name as cropName)
 const testCrops:crop[] = []
 id = 0
-for(const crop of testCropNames){ 
+for(let i =0;i<testCropNames.length;i++){ 
     const tempSeed:seed = {
         name: "spud",
         cost: 0,

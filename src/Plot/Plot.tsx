@@ -10,7 +10,7 @@ interface plotData {
 function Plot({ plot, selected, select }: plotData) {
     return (
         <div onClick={select} key={plot.id} className={`plot ${selected ? 'selected' : ''}`} style={{ gridColumn: plot.position.x + 3, gridRow: plot.position.y + 3 }}>
-            {plot.position.x === 0 && plot.position.y === 0 ? "Spawn" : "Crop"}
+            {plot.position.x === 0 && plot.position.y === 0 ? "Plot" : "Plot"}
         </div>
     )
 }
