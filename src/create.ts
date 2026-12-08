@@ -22,7 +22,7 @@ export function createDirt(type:dirtType):dirt{
 export function createCrop(seed:seed): crop{
     let cropName:cropName = "potato"
     let growthTime:number = 0
-    let value:number = 0
+    let value:number = 1
     if(seed.name==="spud"){
         cropName="potato"
         growthTime=Math.floor(40+8*Math.random())

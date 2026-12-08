@@ -140,6 +140,15 @@ function App() {
     setPickedItem(null)
   }
 
+  function handleSell(){
+    setGame(prev=>{
+      let profit = 0
+      for(const crop of prev.player.inv.crops){
+        profit+=crop.value
+      }
+      return{...prev,player:{...prev.player,cash:Math.round(((prev.player.cash+profit)*100)/100),inv:{...prev.player.inv,crops:[]}}}
+    })
+  }
   //basically a game tick timer that increases every second
   useEffect(() => {
     const timer = setInterval(() => { setTime(prev => prev + 1) }, 1000)
@@ -235,6 +244,9 @@ function App() {
     <div>
       <h1>TerraHarvest</h1>
       <p>Cash:{game.player.cash}</p>
+      {game.player.inv.crops.length>0&&(
+        <button onClick={handleSell}>Sell Crops ({game.player.inv.crops.length})</button>
+      )}
       <p>Plots:{game.plots.length}</p>
       <p>Position:({game.player.position.x},{game.player.position.y})</p>
       <p>Job: {job}</p>

@@ -1,3 +1,4 @@
+import { createCrop } from "./create";
 import type { crop, cropName, dirtType, game, plot, seed, seedName } from "./type";
 
 export function generateStartingFarm(): plot[] {
@@ -91,12 +92,7 @@ for(const crop of testCropNames){
     }
     id++
     const tempCrop:crop = {
-        name: crop,
-        seed: tempSeed,
-        growth: "adult",
-        growthTime: 0,
-        water: "normal",
-        value: 0
+        ...createCrop(tempSeed),growth:"adult",growthTime:0
     }
     testCrops.push(tempCrop)
 }
