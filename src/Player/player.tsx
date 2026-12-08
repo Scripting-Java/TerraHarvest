@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { position } from "../type";
 import "./player.css"
+import playerImg from "../assets/player.png"
 interface player {
     pos: position,
     move: (pos: position) => void
@@ -65,7 +66,7 @@ function Player({ pos, move }: player) {
         }
     },[move])
     return (
-        <div className="player" style={{left:pos.x,top:pos.y}}></div>
+        <img className="player" src={playerImg} style={{left:pos.x,top:pos.y}}></img>
     )
 }
 export default Player
