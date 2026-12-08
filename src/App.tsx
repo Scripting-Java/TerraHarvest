@@ -179,7 +179,7 @@ function App() {
           if (plot.crop.water === "overhydrated")
             growthMult = 0.7
           if(plot.crop.name==="rice"&&plot.dirt?.wetness==="wet")
-            growthMult=1.5
+            growthMult*=1.5
           if (plot.crop.water === "dehydrated")
             growthMult = 0.1
           const growthTime = Math.max(0, plot.crop.growthTime - growthMult)
@@ -206,16 +206,14 @@ function App() {
 
   //soil drying
   useEffect(()=>{
-    setGame(prev=>({...prev,pltos:prev.plots.map(plot=>{
-      if(!plot.dirt||!plot.dirt.moistenedAt)
+    setGame(prev=>({...prev,plots:prev.plots.map(plot=>{
+      if(!plot.dirt||plot.dirt.moistenedAt===undefined)
         return plot
       const timeDiff = time-plot.dirt.moistenedAt
-      if(timeDiff>=60)
-        return{...plot,dirst:{...plot.dirt,wetness:"dry",moistenedAt:undefined}}
       if(timeDiff>=30&&plot.dirt.wetness==="wet")
-        return{...plot,dirt:{...plot.dirt,wetness:"normal"}}
+        return{...plot,dirt:{...plot.dirt,wetness:"normal",moistenedAt:time}}
       if(timeDiff>=30&&plot.dirt.wetness==="normal")
-        return{...plot.dirt,wetness:"dry",moistenedAt:undefined}
+        return{...plot,dirt:{...plot.dirt,wetness:"dry",moistenedAt:undefined}}
       return plot
     })}))
   },[time])
