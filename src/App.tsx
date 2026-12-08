@@ -308,17 +308,17 @@ function App() {
 
   return (
     <div>
-      <h1>TerraHarvest</h1>
-      <p>Cash:{game.player.cash}</p>
+      <h1 className='title'>TerraHarvest</h1>
+      <div className='stats'>
+      <p>Cash:${game.player.cash}</p>
+      <p>Job: {job}</p>
+      </div>
       {game.player.inv.crops.length > 0 && (
         <button onClick={handleSell}>Sell Crops ({game.player.inv.crops.length})</button>
       )}
       <button onClick={handleBuyPlot}>Buy Plot ($50)</button>
       <button onClick={buyDirt}>Buy Dirt($15)</button>
       <button onClick={buySeed}>Buy Seed($20)</button>
-      <p>Plots:{game.plots.length}</p>
-      <p>Position:({game.player.position.x},{game.player.position.y})</p>
-      <p>Job: {job}</p>
 
       <div className='farm'>
         {game.plots.map(plot => (

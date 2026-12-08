@@ -1,3 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+
+*{
+font-family:"Indie Flower"
+}
+
+.title{
+  font-family: "Indie Flower";
+  font-size:70px;
+  margin-top:50px;
+}
+
 .farm{
   display: grid;
   grid-template-columns: repeat(5,70px);
@@ -11,4 +23,23 @@
 
 #root{
   background-color: rgb(170, 132, 132);
+}
+
+button{
+  background-color: #547a42;
+  color:white;
+  border:2px solid #36552b;
+  border-radius: 8px;
+  padding: 12px;
+  margin:5px;
+  font-size: 16px;
+}
+
+button:hover{
+  background-color: #25361b;
+}
+
+.stats{
+  color:#ffffff;
+  font-size: 24px;
 }
