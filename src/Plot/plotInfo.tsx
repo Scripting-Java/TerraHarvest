@@ -49,10 +49,10 @@ function PlotInfo({ plot }: plotInfo) {
                     {plot.crop ? (
                         <div>
                             <p>Crop: {plot.crop.name}</p>
-                            <p>Growth: {plot.crop.growth}</p>
-                            <p>Matures In: {plot.crop.growthTime}</p>
+                            <p>Growth Stage: {plot.crop.growth}</p>
+                            <p>Matures In: {plot.crop.growthTime.toFixed(2)}</p>
                             <p>Water: {plot.crop.water}</p>
-                            <p>Value: ${plot.crop.value}</p>
+                            <p>Value: ${plot.crop.value.toFixed(2)}</p>
                         </div>
                     ) :
                         (<h3>No Crop Planted!</h3>)}

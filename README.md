@@ -89,3 +89,37 @@ So I had to finish the game on Monday because I couldn't finish it on sunday. I 
 - Worked on production & more selling
 - Made a really simple drawing for the player
 - Worked on the overall styling of the game
+
+
+## Clarification:
+
+### Farming:
+1. Select a plot by clicking on it. An info panel will pop up
+2. Read the objective!
+3. If the objective is apply soil, select a dirt from your inventory, or you can buy a new one which automatically gets added to your inventory. You can tell if it's a dirt by opening up the inventory details and looking in the top right. 
+4. Now to apply soil on that plot, firstly make sure that plot is selected(so you previously clicked on it and the panel is open). After making sure it's open click once to select place in the job bar at the bottom of the screen, and then click once more to do the job. So basically 2 clicks. I understand that this is a glitchy system, but for my job handling logic to work and my job doing logic to work, I did it this way.
+5. Once the soil is placed, make sure that plot is still selected(there should be an outline around the plot & the panel should be open). After doing so click till from the bottom menu to select it, and then click it again to do it. This will till the soil.
+6. Once the soil is tilled, find a seed from your inventory. If there are non that means that they've expired and you'll need to buy one. Reload the tab if you've run out of money and have nothing left. Select a seed from your inventory, and then select the plot you've been working on. Note that if you pick a different plot, you'll need to start steps 1-5 from scratch again. So assuming you're on the same plot and it's selected, click on plant in the job bar to select that job. Then click plant again. 
+7. Now you're done farming! However, you need to keep an eye on your crops otherwise they'll dehyrdate and wither, so I'd recommend keeping that panel open so you can see the full cycle on one crop. If you'd actually like to play the game, just repeat the steps above for the other plots, and good luck.
+8. Now assuming that you were waiting and watering the crop, your crop will have matured into an adult crop. After it says that the growth is an adult, simply click the harvest tool to select it and click it again to harvest it. However, if the crop has withered, then you have to use the clear job to clear it. In this case, you'd click clear once to select it, and then clear again to clear it.
+
+### Jobs
+The job bar is located at the bottom of the screen and it's the one with all the buttons. 
+Your inventory is not your job bar. The inventory can be opened w/ a dropdown, and to do a job, you have to click once to select it and once to do it(unless already selected, but click it twice if you've clicked anything at all on the game page(which you'll likely have done)).
+
+### Really Abridged version
+- Click on a plot to open it's menu
+- Read the objective to know what job you need to do:
+    General Order is:
+    0. Open inventory, select the item which you need for the step and keep it open.
+    1. Place dirt
+    2. Till said dirt
+    3. Plant seed
+    4. Water said seed when the condition says dehydrated. You can also water when the state is normal, but since this is to clarify, just keep watering when the condition says dehydrated. You can ignore the soil moisture(that's a game mechanic that's not fully implemented with what I wanted to do)
+    5. If you successfully keep the plant alive, it's growth will say adult. When it says adult, double click the harvest tool to select & harvest the crop. It will now be in your inventory and you can sell it with a button.
+    6. Sometimes, you might fail(especially if you're growing multiple crops). In this case, simply click the plot with the withered crop, click the clear tool to select it, and then click it again to clear the tile.
+- Click twice to do jobs
+- I've verified that this works again. I know the system is complicated, but it does work!
+
+If you follow these steps you'll be able to farm!
+Again I know the system is complicated but thanks for reading all this! Have fun farming! 
