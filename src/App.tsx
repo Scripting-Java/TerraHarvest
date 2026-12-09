@@ -311,7 +311,6 @@ function App() {
       <h1 className='title'>TerraHarvest</h1>
       <div className='stats'>
       <p>Cash:${game.player.cash}</p>
-      <p>Job: {job}</p>
       </div>
       {game.player.inv.crops.length > 0 && (
         <button onClick={handleSell}>Sell Crops ({game.player.inv.crops.length})</button>
