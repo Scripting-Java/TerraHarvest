@@ -23,6 +23,7 @@ font-family:"Indie Flower"
 
 #root{
   background-color: rgb(170, 132, 132);
+  padding-bottom: 120px;
 }
 
 button{
